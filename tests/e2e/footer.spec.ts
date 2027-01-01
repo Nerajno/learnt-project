@@ -22,6 +22,12 @@ for (const path of ['/', '/learnt/', '/about/', '/contact/']) {
   });
 }
 
+test('footer year follows the current date, not the build date', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2040-06-15T12:00:00Z'));
+  await page.goto('/');
+  await expect(page.locator('footer')).toContainText('© 2040');
+});
+
 // Short pages pin the footer to the bottom of the viewport; long pages push it below the content.
 for (const size of [{ width: 1280, height: 1000 }, { width: 390, height: 844 }]) {
   test(`footer sits at the viewport bottom on a short page (${size.width}px)`, async ({ page }) => {

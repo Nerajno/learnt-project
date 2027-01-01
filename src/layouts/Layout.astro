@@ -194,13 +194,17 @@ const current =
         </div>
 
         <div class="mt-8 border-t border-surface pt-6 text-sm text-soft">
-          © {new Date().getFullYear()} <a href={site.portfolio} class="footer-link">{site.name}</a>
+          © <span id="footer-year">{new Date().getFullYear()}</span> <a href={site.portfolio} class="footer-link">{site.name}</a>
         </div>
       </div>
     </footer>
 
     <!-- Scripts -->
     <script>
+      // The build bakes in its own year; use the visitor's so it stays current without a redeploy.
+      const footerYear = document.getElementById('footer-year');
+      if (footerYear) footerYear.textContent = String(new Date().getFullYear());
+
       // Theme toggle
       const themeToggle = document.getElementById('theme-toggle');
       const html = document.documentElement;
